@@ -29,6 +29,14 @@ function validate(line: string): void {
   if (line.trim().length === 0) {
     throw new Error("entry must not be whitespace only");
   }
+  if (line !== line.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  // Reject control characters (tab included): the gate counts them as
+  // characters, and a stray one would only waste the 120-character budget.
+  if (/[\u0000-\u001f\u007f]/.test(line)) {
+    throw new Error("entry must not contain control characters");
+  }
 }
 
 function main(): void {
